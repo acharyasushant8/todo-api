@@ -1,0 +1,55 @@
+### Todo List API — sample requests
+### Compatible with the VS Code "REST Client" extension.
+@baseUrl = http://localhost:5000/api/tasks
+
+### 1. CREATE — POST /api/tasks (expect 201)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "title": "Finish assignment writeup",
+  "description": "Document the REST API and export the Postman collection",
+  "dueDate": "2026-08-10T00:00:00.000Z"
+}
+
+### 1b. CREATE — invalid payload, missing title (expect 400)
+POST {{baseUrl}}
+Content-Type: application/json
+
+{
+  "description": "This will fail because title is missing"
+}
+
+### 2. READ ALL — GET /api/tasks (expect 200)
+GET {{baseUrl}}
+
+### 2b. READ ALL — filter by completed (expect 200)
+GET {{baseUrl}}?completed=true
+
+### 3. READ ONE — GET /api/tasks/:id (expect 200; replace :id first)
+GET {{baseUrl}}/REPLACE_WITH_TASK_ID
+
+### 3b. READ ONE — nonexistent id (expect 404)
+GET {{baseUrl}}/64f000000000000000000000
+
+### 4. UPDATE — PATCH /api/tasks/:id (partial update, expect 200)
+PATCH {{baseUrl}}/REPLACE_WITH_TASK_ID
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### 4b. UPDATE — PUT /api/tasks/:id (full update, expect 200)
+PUT {{baseUrl}}/REPLACE_WITH_TASK_ID
+Content-Type: application/json
+
+{
+  "title": "Finish assignment writeup (revised)",
+  "description": "Updated description",
+  "isCompleted": false,
+  "dueDate": "2026-08-12T00:00:00.000Z"
+}
+
+### 5. DELETE — DELETE /api/tasks/:id (expect 200)
+DELETE {{baseUrl}}/REPLACE_WITH_TASK_ID
